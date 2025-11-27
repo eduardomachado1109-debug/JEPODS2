@@ -1,0 +1,1151 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JE PODS - Vibe Intensa</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Animações Personalizadas */
+        @keyframes float-slow {
+          0%, 100% { transform: translateY(0px) rotate(-12deg) scale(1.5); }
+          50% { transform: translateY(-20px) rotate(-10deg) scale(1.5); }
+        }
+        @keyframes float-delayed {
+          0%, 100% { transform: translateY(0px) rotate(-25deg) scale(0.75); }
+          50% { transform: translateY(-15px) rotate(-20deg) scale(0.75); }
+        }
+        @keyframes float-delayed-2 {
+          0%, 100% { transform: translateY(0px) rotate(15deg) scale(0.75); }
+          50% { transform: translateY(15px) rotate(10deg) scale(0.75); }
+        }
+        @keyframes gradient-x {
+          0%, 100% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+        }
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+        
+        .animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+        .animate-float-delayed { animation: float-delayed 7s ease-in-out infinite 1s; }
+        .animate-float-delayed-2 { animation: float-delayed-2 8s ease-in-out infinite 0.5s; }
+        .animate-gradient-x { background-size: 200% 200%; animation: gradient-x 3s ease infinite; }
+        .animate-pulse-slow { animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        .perspective-1000 { perspective: 1000px; }
+
+        /* Utilitários para esconder/mostrar carrinho */
+        .cart-open { transform: translateX(0) !important; }
+        .cart-closed { transform: translateX(100%); }
+        
+        /* Toast Animation */
+        .toast-enter { transform: translateX(0); opacity: 1; }
+        .toast-exit { transform: translateX(100%); opacity: 0; }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-950 text-white overflow-x-hidden selection:bg-purple-500 selection:text-white">
+
+    <!-- 1. TOP BAR DE ESCASSEZ -->
+    <div class="bg-gradient-to-r from-purple-600 to-pink-600 text-xs font-bold text-center py-2 px-4 uppercase tracking-widest animate-gradient-x sticky top-0 z-50 shadow-lg shadow-purple-900/20">
+        🔥 Oferta Relâmpago: Frete Grátis acaba em <span id="timer">15:00</span>
+    </div>
+
+    <!-- 2. NAVBAR -->
+    <nav class="bg-gray-900/80 backdrop-blur-md border-b border-gray-800 sticky top-8 z-40">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <!-- Logo removida e texto todo em branco -->
+                <span class="text-2xl font-black tracking-tighter text-white">
+                    JE PODS
+                </span>
+            </div>
+            
+            <button onclick="toggleCart(true)" class="relative p-2 hover:bg-gray-800 rounded-full transition-colors group">
+                <i data-lucide="shopping-bag" class="text-gray-300 group-hover:text-white transition-colors"></i>
+                <span id="cart-count-badge" class="absolute -top-1 -right-1 bg-pink-500 text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full animate-bounce hidden">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 3. HERO SECTION -->
+    <header class="relative overflow-hidden py-12 sm:py-24">
+        <!-- Background Effects -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-purple-600/20 rounded-full blur-[100px] -z-10"></div>
+        <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-pink-600/10 rounded-full blur-[80px] -z-10"></div>
+
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center gap-12">
+            <div class="flex-1 text-center md:text-left z-10">
+                <div class="inline-block px-4 py-1 rounded-full bg-purple-900/30 border border-purple-500/30 text-purple-300 text-sm font-bold mb-6">
+                    🚀 A Revolução do Sabor
+                </div>
+                <h1 class="text-5xl md:text-7xl font-black leading-tight mb-6 tracking-tight">
+                    Sinta a <br/>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 animate-gradient-text">
+                        VIBE INTENSA
+                    </span>
+                </h1>
+                <p class="text-gray-400 text-lg mb-8 max-w-lg mx-auto md:mx-0">
+                    Tecnologia de ponta, sabores explosivos e design futurista. Experimente o pod que está dominando o mercado.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <button onclick="document.getElementById('products-section').scrollIntoView({behavior: 'smooth'})" 
+                        class="px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full font-bold text-lg shadow-lg shadow-purple-500/25 hover:shadow-purple-500/50 hover:scale-105 transition-all active:scale-95 flex items-center justify-center gap-2 group cursor-pointer">
+                        COMPRAR AGORA
+                        <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                    <div class="flex items-center gap-2 text-sm text-gray-400 px-4 py-2 bg-gray-900/50 rounded-full border border-gray-800">
+                        <i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i>
+                        Garantia de 30 dias
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex-1 relative h-[400px] w-full flex items-center justify-center perspective-1000">
+                <!-- Floating Hero Pods Animation (HTML estático dos Pods) -->
+                <div class="relative animate-float-slow z-20">
+                     <!-- Pod Principal -->
+                    <div class="relative w-24 h-40 mx-auto filter drop-shadow-xl scale-150 rotate-[-12deg]">
+                        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-purple-500 via-pink-500 to-purple-800 opacity-90 backdrop-blur-sm border border-white/20"></div>
+                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 w-12 h-4 bg-gray-900 rounded-t-lg border-t border-x border-gray-700"></div>
+                        <div class="absolute top-4 left-2 w-2 h-24 bg-white/20 rounded-full blur-[1px]"></div>
+                        <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-white/90 rounded-full blur-[8px] animate-pulse"></div>
+                        <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-white rounded-full"></div>
+                    </div>
+                </div>
+
+                 <!-- Pod Background 1 -->
+                <div class="absolute top-10 left-10 md:-left-24 scale-75 opacity-70 rotate-[-25deg] blur-[2px] animate-float-delayed">
+                     <div class="relative w-24 h-40 mx-auto filter drop-shadow-xl">
+                        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-blue-400 to-cyan-500 opacity-90 backdrop-blur-sm border border-white/20"></div>
+                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 w-12 h-4 bg-gray-900 rounded-t-lg border-t border-x border-gray-700"></div>
+                        <div class="absolute top-4 left-2 w-2 h-24 bg-white/20 rounded-full blur-[1px]"></div>
+                    </div>
+                </div>
+
+                 <!-- Pod Background 2 -->
+                <div class="absolute bottom-10 right-10 md:-right-24 scale-75 opacity-70 rotate-[15deg] blur-[2px] animate-float-delayed-2">
+                    <div class="relative w-24 h-40 mx-auto filter drop-shadow-xl">
+                        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-green-400 to-emerald-600 opacity-90 backdrop-blur-sm border border-white/20"></div>
+                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 w-12 h-4 bg-gray-900 rounded-t-lg border-t border-x border-gray-700"></div>
+                        <div class="absolute top-4 left-2 w-2 h-24 bg-white/20 rounded-full blur-[1px]"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 4. BENEFÍCIOS -->
+    <section class="bg-gray-900 py-12 border-y border-gray-800">
+        <div class="max-w-6xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8" id="benefits-grid">
+            <!-- Inserido via JS -->
+        </div>
+    </section>
+
+    <!-- 5. LISTA DE PRODUTOS -->
+    <section id="products-section" class="py-20 max-w-6xl mx-auto px-4">
+        <div class="text-center mb-16">
+            <span class="text-purple-500 font-bold tracking-wider text-sm uppercase">Nossa Coleção</span>
+            <h2 class="text-4xl font-black mt-2 mb-4">Escolha Seu Sabor</h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="products-grid">
+            <!-- Produtos renderizados via JS aqui -->
+        </div>
+    </section>
+
+    <!-- 6. PROVA SOCIAL -->
+    <section class="bg-gradient-to-b from-gray-900 to-black py-20 border-t border-gray-800">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">O que a galera está falando 🗣️</h2>
+            <div class="grid md:grid-cols-3 gap-6" id="testimonials-grid">
+                <!-- Depoimentos renderizados via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="bg-black py-12 border-t border-gray-900 text-center md:text-left">
+        <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-4 gap-8">
+            <div>
+                <div class="flex items-center gap-2 justify-center md:justify-start mb-4">
+                    <!-- Logo removida do footer -->
+                    <span class="text-xl font-bold text-white">JE PODS</span>
+                </div>
+                <p class="text-gray-500 text-sm">A loja número 1 em pods e acessórios com design premium.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Links Úteis</h4>
+                <ul class="space-y-2 text-sm text-gray-500">
+                    <li class="hover:text-white cursor-pointer">Rastrear Pedido</li>
+                    <li class="hover:text-white cursor-pointer">Política de Troca</li>
+                    <li class="hover:text-white cursor-pointer">Contato</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Pagamento</h4>
+                <div class="flex gap-2 justify-center md:justify-start opacity-60">
+                    <div class="w-8 h-5 bg-white rounded"></div>
+                    <div class="w-8 h-5 bg-white rounded"></div>
+                    <div class="w-8 h-5 bg-white rounded"></div>
+                    <div class="w-8 h-5 bg-white rounded"></div>
+                </div>
+                <p class="text-xs text-gray-600 mt-2">Ambiente 100% Seguro</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Novidades</h4>
+                <div class="flex">
+                    <input type="email" placeholder="Seu e-mail" class="bg-gray-800 text-white px-4 py-2 rounded-l-lg outline-none w-full text-sm border border-gray-700 focus:border-purple-500" />
+                    <button class="bg-purple-600 px-4 py-2 rounded-r-lg font-bold hover:bg-purple-700">→</button>
+                </div>
+            </div>
+        </div>
+        <div class="mt-12 pt-8 border-t border-gray-900 flex flex-col items-center gap-4 text-center text-gray-600 text-xs">
+            <p>© 2024 JE PODS. Todos os direitos reservados.</p>
+            <!-- Botão de Download Adicionado -->
+            <button onclick="downloadSource()" class="flex items-center gap-2 px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded-lg text-gray-300 transition-colors cursor-pointer">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                Baixar Site (HTML)
+            </button>
+        </div>
+    </footer>
+
+    <!-- CARRINHO SLIDE-OVER -->
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden transition-opacity duration-300"></div>
+    
+    <div id="cart-drawer" class="fixed right-0 top-0 h-full w-full max-w-md bg-gray-900 shadow-2xl border-l border-gray-800 flex flex-col z-50 transform translate-x-full transition-transform duration-300 ease-in-out">
+        <div class="p-6 border-b border-gray-800 flex justify-between items-center bg-gray-900">
+            <h2 class="text-xl font-bold flex items-center gap-2">
+                <i data-lucide="shopping-bag" class="text-purple-500 w-6 h-6"></i> Carrinho
+            </h2>
+            <button onclick="toggleCart(false)" class="p-2 hover:bg-gray-800 rounded-full">
+                <i data-lucide="x" class="text-gray-400 w-6 h-6"></i>
+            </button>
+        </div>
+
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-6">
+            <!-- Itens do carrinho via JS -->
+        </div>
+
+        <div id="cart-footer" class="p-6 bg-gray-900 border-t border-gray-800 space-y-4 hidden">
+            <div class="flex justify-between text-gray-400">
+                <span>Subtotal</span>
+                <span id="cart-subtotal">R$ 0,00</span>
+            </div>
+            <div class="flex justify-between text-green-400 font-bold">
+                <span>Frete</span>
+                <span>GRÁTIS</span>
+            </div>
+            <div class="flex justify-between text-xl font-black text-white">
+                <span>Total</span>
+                <span id="cart-total">R$ 0,00</span>
+            </div>
+            <button class="w-full bg-green-500 hover:bg-green-600 text-black font-bold py-4 rounded-xl text-lg uppercase tracking-wide transition-all active:scale-95 shadow-[0_0_20px_rgba(34,197,94,0.3)] animate-pulse-slow">
+                Finalizar Compra
+            </button>
+            <p class="text-center text-xs text-gray-500 flex items-center justify-center gap-2">
+                <i data-lucide="shield" class="w-3 h-3"></i> Compra 100% Segura e Criptografada
+            </p>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed top-24 right-4 bg-gray-800 text-white px-6 py-3 rounded-lg shadow-2xl border-l-4 border-green-500 flex items-center gap-3 z-50 transition-all duration-300 transform translate-x-full opacity-0">
+        <i data-lucide="check-circle" class="text-green-500 w-5 h-5"></i>
+        <div>
+            <h4 class="font-bold text-sm">Sucesso!</h4>
+            <p id="toast-message" class="text-xs text-gray-300">Item adicionado</p>
+        </div>
+    </div>
+
+    <!-- WHATSAPP BUTTON -->
+    <button class="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 p-4 rounded-full shadow-lg shadow-green-900/50 z-40 transition-transform hover:scale-110 flex items-center justify-center animate-bounce-slow">
+        <i data-lucide="message-circle" class="text-white w-8 h-8 fill-white"></i>
+    </button>
+
+    <!-- SCRIPTS -->
+    <script>
+        // --- DADOS ---
+        const PRODUCTS = [
+            { id: 1, name: "Pod Ignite X - Uva Gelada", price: 89.90, oldPrice: 119.90, rating: 5.0, reviews: 128, color: "from-purple-500 via-indigo-500 to-purple-800", flavor: "Grape Ice", tag: "Mais Vendido" },
+            { id: 2, name: "Pod Turbo - Menta Fresca", price: 79.90, oldPrice: 99.90, rating: 4.8, reviews: 84, color: "from-emerald-400 via-green-500 to-emerald-800", flavor: "Cool Mint", tag: "Novo" },
+            { id: 3, name: "Pod Blast - Melancia", price: 89.90, oldPrice: 119.90, rating: 4.9, reviews: 210, color: "from-red-400 via-pink-500 to-rose-600", flavor: "Lush Ice", tag: "Oferta" },
+            { id: 4, name: "Pod Neon - Blue Razz", price: 94.90, oldPrice: 129.90, rating: 5.0, reviews: 56, color: "from-blue-400 via-cyan-500 to-blue-700", flavor: "Blueberry", tag: null },
+            { id: 5, name: "Pod Solar - Manga Tropical", price: 85.90, oldPrice: 109.90, rating: 4.7, reviews: 92, color: "from-yellow-400 via-orange-500 to-red-500", flavor: "Mango", tag: "Verão" },
+            { id: 6, name: "Pod Cream - Baunilha", price: 99.90, oldPrice: 139.90, rating: 4.9, reviews: 45, color: "from-amber-200 via-orange-200 to-yellow-600", flavor: "Vanilla", tag: "Premium" }
+        ];
+
+        const TESTIMONIALS = [
+            { id: 1, name: "Lucas M.", text: "Entrega super rápida! Chegou em 2 dias e o sabor é incrível.", rating: 5 },
+            { id: 2, name: "Fernanda S.", text: "O design do site é lindo e comprar foi muito fácil. Recomendo!", rating: 5 },
+            { id: 3, name: "Pedro H.", text: "Melhor preço que encontrei. O Pod de Uva é sensacional.", rating: 4 },
+        ];
+
+        let cart = [];
+
+        // --- FUNÇÕES DE UTILS ---
+        
+        // Função para criar o HTML visual do Pod
+        function getPodHtml(color, extraClass = "") {
+            return `
+            <div class="relative w-24 h-40 mx-auto ${extraClass} filter drop-shadow-xl transition-transform duration-500 hover:scale-110">
+                <div class="absolute inset-0 rounded-2xl bg-gradient-to-br ${color} opacity-90 backdrop-blur-sm border border-white/20"></div>
+                <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 w-12 h-4 bg-gray-900 rounded-t-lg border-t border-x border-gray-700"></div>
+                <div class="absolute top-4 left-2 w-2 h-24 bg-white/20 rounded-full blur-[1px]"></div>
+                <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-white/90 rounded-full blur-[8px] animate-pulse"></div>
+                <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-white rounded-full"></div>
+            </div>`;
+        }
+
+        // --- RENDERIZAÇÃO ---
+
+        function renderBenefits() {
+            const container = document.getElementById('benefits-grid');
+            const items = [
+                { icon: "truck", title: "Frete Turbo", desc: "Entrega em até 24h" },
+                { icon: "shield", title: "Compra Segura", desc: "Dados criptografados" },
+                { icon: "star", title: "Top Quality", desc: "Sabor Premium" },
+                { icon: "zap", title: "Bateria Longa", desc: "Dura 3x mais" },
+            ];
+            
+            container.innerHTML = items.map(item => `
+                <div class="flex flex-col items-center text-center gap-2 group">
+                    <div class="p-4 bg-gray-800 rounded-2xl group-hover:bg-purple-900/30 group-hover:scale-110 transition-all duration-300">
+                        <i data-lucide="${item.icon}" class="text-purple-400 w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-bold">${item.title}</h3>
+                    <p class="text-xs text-gray-500 uppercase font-semibold tracking-wide">${item.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderProducts() {
+            const container = document.getElementById('products-grid');
+            container.innerHTML = PRODUCTS.map(product => {
+                const discount = Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100);
+                const stars = Array(5).fill(0).map((_, i) => 
+                    `<i data-lucide="star" class="w-3.5 h-3.5 ${i < Math.floor(product.rating) ? "text-yellow-400 fill-yellow-400" : "text-gray-600"}"></i>`
+                ).join('');
+
+                return `
+                <div class="group relative bg-gray-900 rounded-3xl border border-gray-800 hover:border-purple-500/50 transition-all duration-500 hover:shadow-2xl hover:shadow-purple-900/20 overflow-hidden flex flex-col">
+                    ${product.tag ? `<div class="absolute top-4 left-4 z-20 bg-pink-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">${product.tag}</div>` : ''}
+                    <div class="absolute top-4 right-4 z-20 bg-green-500 text-black text-xs font-bold px-2 py-1 rounded-md">-${discount}%</div>
+                    
+                    <div class="relative pt-12 pb-8 bg-gradient-to-b from-gray-800/50 to-transparent flex justify-center group-hover:bg-gray-800/80 transition-colors">
+                        ${getPodHtml(product.color, "group-hover:rotate-6")}
+                    </div>
+
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="mb-2">
+                            <h3 class="text-xl font-bold group-hover:text-purple-400 transition-colors">${product.name}</h3>
+                            <p class="text-gray-500 text-sm">${product.flavor}</p>
+                        </div>
+                        <div class="flex items-center gap-1 mb-4">
+                            ${stars}
+                            <span class="text-xs text-gray-500 ml-2">(${product.reviews})</span>
+                        </div>
+                        <div class="mt-auto pt-4 border-t border-gray-800">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <span class="text-xs text-gray-500 line-through block">R$ ${product.oldPrice.toFixed(2)}</span>
+                                    <span class="text-2xl font-black text-white">R$ ${product.price.toFixed(2)}</span>
+                                </div>
+                                <button onclick="addToCart(${product.id})" class="bg-white text-black p-3 rounded-xl hover:bg-purple-500 hover:text-white transition-colors duration-300 shadow-lg active:scale-95 cursor-pointer">
+                                    <i data-lucide="plus" class="w-6 h-6"></i>
+                                </button>
+                            </div>
+                            <p class="text-xs text-green-400 font-medium mt-2 flex items-center gap-1">
+                                <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                                12 pessoas comprando agora
+                            </p>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderTestimonials() {
+            const container = document.getElementById('testimonials-grid');
+            container.innerHTML = TESTIMONIALS.map(t => {
+                const stars = Array(5).fill(0).map((_, i) => 
+                    `<i data-lucide="star" class="w-4 h-4 ${i < t.rating ? "text-yellow-400 fill-yellow-400" : "text-gray-600"}"></i>`
+                ).join('');
+
+                return `
+                <div class="bg-gray-800/50 p-6 rounded-2xl border border-gray-700 hover:border-gray-500 transition-colors">
+                    <div class="flex gap-1 mb-4">${stars}</div>
+                    <p class="text-gray-300 mb-4 text-sm leading-relaxed">"${t.text}"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-500 to-blue-500 flex items-center justify-center font-bold text-xs">
+                            ${t.name.charAt(0)}
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm">${t.name}</p>
+                            <p class="text-xs text-green-400 flex items-center gap-1">
+                                <i data-lucide="check-circle" class="w-3 h-3"></i> Compra Verificada
+                            </p>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // --- LÓGICA DO CARRINHO ---
+
+        function updateCartUI() {
+            const cartItems = document.getElementById('cart-items');
+            const cartBadge = document.getElementById('cart-count-badge');
+            const cartFooter = document.getElementById('cart-footer');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const totalEl = document.getElementById('cart-total');
+
+            // Badge Count
+            const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+            if (totalQty > 0) {
+                cartBadge.textContent = totalQty;
+                cartBadge.classList.remove('hidden');
+            } else {
+                cartBadge.classList.add('hidden');
+            }
+
+            // Items List
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="text-center py-20 opacity-50">
+                        <i data-lucide="shopping-bag" class="w-16 h-16 mx-auto mb-4 text-gray-600"></i>
+                        <p>Seu carrinho está vazio.</p>
+                        <button onclick="toggleCart(false)" class="mt-4 text-purple-400 underline cursor-pointer">Voltar a comprar</button>
+                    </div>`;
+                cartFooter.classList.add('hidden');
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex gap-4 items-center bg-gray-800/30 p-4 rounded-xl border border-gray-700">
+                        <div class="w-16 h-16 flex-shrink-0 relative overflow-hidden">
+                             <div class="scale-50 origin-top-left absolute -top-4 -left-4">
+                                ${getPodHtml(item.color)}
+                             </div>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-sm">${item.name}</h4>
+                            <p class="text-purple-400 text-sm font-bold">R$ ${item.price.toFixed(2)}</p>
+                        </div>
+                        <div class="flex items-center gap-3 bg-gray-900 rounded-lg p-1 border border-gray-700">
+                            <button onclick="updateQty(${item.id}, -1)" class="p-1 hover:text-white text-gray-500 cursor-pointer">
+                                <i data-lucide="minus" class="w-3 h-3"></i>
+                            </button>
+                            <span class="text-sm font-bold w-4 text-center">${item.qty}</span>
+                            <button onclick="updateQty(${item.id}, 1)" class="p-1 hover:text-white text-gray-500 cursor-pointer">
+                                <i data-lucide="plus" class="w-3 h-3"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+                cartFooter.classList.remove('hidden');
+            }
+
+            // Totals
+            const total = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+            subtotalEl.textContent = `R$ ${total.toFixed(2)}`;
+            totalEl.textContent = `R$ ${total.toFixed(2)}`;
+
+            lucide.createIcons(); // Refresh icons in new HTML
+        }
+
+        function addToCart(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId);
+            
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            
+            updateCartUI();
+            toggleCart(true);
+            showToast(`Adicionado: ${product.name}`);
+        }
+
+        function updateQty(id, delta) {
+            const itemIndex = cart.findIndex(item => item.id === id);
+            if (itemIndex > -1) {
+                const item = cart[itemIndex];
+                const newQty = item.qty + delta;
+                if (newQty < 1) {
+                    cart.splice(itemIndex, 1);
+                } else {
+                    item.qty = newQty;
+                }
+                updateCartUI();
+            }
+        }
+
+        function toggleCart(isOpen) {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            
+            if (isOpen) {
+                overlay.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                overlay.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        // --- TOAST ---
+        
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-x-full', 'opacity-0');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-x-full', 'opacity-0');
+            }, 3000);
+        }
+
+        // --- TIMER ---
+
+        function startTimer() {
+            let minutes = 14;
+            let seconds = 59;
+            const el = document.getElementById('timer');
+
+            setInterval(() => {
+                if (seconds === 0) {
+                    if (minutes === 0) {
+                        minutes = 15;
+                        seconds = 0;
+                    } else {
+                        minutes--;
+                        seconds = 59;
+                    }
+                } else {
+                    seconds--;
+                }
+                el.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // --- DOWNLOAD ---
+        function downloadSource() {
+            // Remove o botão de download do clone antes de baixar
+            const htmlContent = document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'loja-pods.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JE PODS - Vibe Intensa</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;900&display=swap" rel="stylesheet">
+
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        
+        /* Animações Personalizadas */
+        @keyframes float-slow {
+          0%, 100% { transform: translateY(0px) rotate(-12deg) scale(1.5); }
+          50% { transform: translateY(-20px) rotate(-10deg) scale(1.5); }
+        }
+        @keyframes float-delayed {
+          0%, 100% { transform: translateY(0px) rotate(-25deg) scale(0.75); }
+          50% { transform: translateY(-15px) rotate(-20deg) scale(0.75); }
+        }
+        @keyframes float-delayed-2 {
+          0%, 100% { transform: translateY(0px) rotate(15deg) scale(0.75); }
+          50% { transform: translateY(15px) rotate(10deg) scale(0.75); }
+        }
+        @keyframes gradient-x {
+          0%, 100% { background-position: 0% 50%; }
+          50% { background-position: 100% 50%; }
+        }
+        @keyframes pulse-slow {
+            0%, 100% { opacity: 1; }
+            50% { opacity: .5; }
+        }
+        
+        .animate-float-slow { animation: float-slow 6s ease-in-out infinite; }
+        .animate-float-delayed { animation: float-delayed 7s ease-in-out infinite 1s; }
+        .animate-float-delayed-2 { animation: float-delayed-2 8s ease-in-out infinite 0.5s; }
+        .animate-gradient-x { background-size: 200% 200%; animation: gradient-x 3s ease infinite; }
+        .animate-pulse-slow { animation: pulse-slow 3s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        .perspective-1000 { perspective: 1000px; }
+
+        /* Utilitários para esconder/mostrar carrinho */
+        .cart-open { transform: translateX(0) !important; }
+        .cart-closed { transform: translateX(100%); }
+        
+        /* Toast Animation */
+        .toast-enter { transform: translateX(0); opacity: 1; }
+        .toast-exit { transform: translateX(100%); opacity: 0; }
+    </style>
+</head>
+<body class="min-h-screen bg-gray-950 text-white overflow-x-hidden selection:bg-purple-500 selection:text-white">
+
+    <!-- 1. TOP BAR DE ESCASSEZ -->
+    <div class="bg-gradient-to-r from-purple-600 to-pink-600 text-xs font-bold text-center py-2 px-4 uppercase tracking-widest animate-gradient-x sticky top-0 z-50 shadow-lg shadow-purple-900/20">
+        🔥 Oferta Relâmpago: Frete Grátis acaba em <span id="timer">15:00</span>
+    </div>
+
+    <!-- 2. NAVBAR -->
+    <nav class="bg-gray-900/80 backdrop-blur-md border-b border-gray-800 sticky top-8 z-40">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex justify-between items-center">
+            <div class="flex items-center gap-2">
+                <!-- Logo removida e texto todo em branco -->
+                <span class="text-2xl font-black tracking-tighter text-white">
+                    JE PODS
+                </span>
+            </div>
+            
+            <button onclick="toggleCart(true)" class="relative p-2 hover:bg-gray-800 rounded-full transition-colors group">
+                <i data-lucide="shopping-bag" class="text-gray-300 group-hover:text-white transition-colors"></i>
+                <span id="cart-count-badge" class="absolute -top-1 -right-1 bg-pink-500 text-white text-xs font-bold w-5 h-5 flex items-center justify-center rounded-full animate-bounce hidden">0</span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 3. HERO SECTION -->
+    <header class="relative overflow-hidden py-12 sm:py-24">
+        <!-- Background Effects -->
+        <div class="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[600px] bg-purple-600/20 rounded-full blur-[100px] -z-10"></div>
+        <div class="absolute bottom-0 right-0 w-[400px] h-[400px] bg-pink-600/10 rounded-full blur-[80px] -z-10"></div>
+
+        <div class="max-w-6xl mx-auto px-4 flex flex-col md:flex-row items-center gap-12">
+            <div class="flex-1 text-center md:text-left z-10">
+                <div class="inline-block px-4 py-1 rounded-full bg-purple-900/30 border border-purple-500/30 text-purple-300 text-sm font-bold mb-6">
+                    🚀 A Revolução do Sabor
+                </div>
+                <h1 class="text-5xl md:text-7xl font-black leading-tight mb-6 tracking-tight">
+                    Sinta a <br/>
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-purple-400 via-pink-500 to-red-500 animate-gradient-text">
+                        VIBE INTENSA
+                    </span>
+                </h1>
+                <p class="text-gray-400 text-lg mb-8 max-w-lg mx-auto md:mx-0">
+                    Tecnologia de ponta, sabores explosivos e design futurista. Experimente o pod que está dominando o mercado.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center md:justify-start">
+                    <button onclick="document.getElementById('products-section').scrollIntoView({behavior: 'smooth'})" 
+                        class="px-8 py-4 bg-gradient-to-r from-purple-600 to-pink-600 rounded-full font-bold text-lg shadow-lg shadow-purple-500/25 hover:shadow-purple-500/50 hover:scale-105 transition-all active:scale-95 flex items-center justify-center gap-2 group cursor-pointer">
+                        COMPRAR AGORA
+                        <i data-lucide="arrow-right" class="w-5 h-5 group-hover:translate-x-1 transition-transform"></i>
+                    </button>
+                    <div class="flex items-center gap-2 text-sm text-gray-400 px-4 py-2 bg-gray-900/50 rounded-full border border-gray-800">
+                        <i data-lucide="check-circle" class="w-4 h-4 text-green-500"></i>
+                        Garantia de 30 dias
+                    </div>
+                </div>
+            </div>
+            
+            <div class="flex-1 relative h-[400px] w-full flex items-center justify-center perspective-1000">
+                <!-- Floating Hero Pods Animation (HTML estático dos Pods) -->
+                <div class="relative animate-float-slow z-20">
+                     <!-- Pod Principal -->
+                    <div class="relative w-24 h-40 mx-auto filter drop-shadow-xl scale-150 rotate-[-12deg]">
+                        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-purple-500 via-pink-500 to-purple-800 opacity-90 backdrop-blur-sm border border-white/20"></div>
+                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 w-12 h-4 bg-gray-900 rounded-t-lg border-t border-x border-gray-700"></div>
+                        <div class="absolute top-4 left-2 w-2 h-24 bg-white/20 rounded-full blur-[1px]"></div>
+                        <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-white/90 rounded-full blur-[8px] animate-pulse"></div>
+                        <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-white rounded-full"></div>
+                    </div>
+                </div>
+
+                 <!-- Pod Background 1 -->
+                <div class="absolute top-10 left-10 md:-left-24 scale-75 opacity-70 rotate-[-25deg] blur-[2px] animate-float-delayed">
+                     <div class="relative w-24 h-40 mx-auto filter drop-shadow-xl">
+                        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-blue-400 to-cyan-500 opacity-90 backdrop-blur-sm border border-white/20"></div>
+                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 w-12 h-4 bg-gray-900 rounded-t-lg border-t border-x border-gray-700"></div>
+                        <div class="absolute top-4 left-2 w-2 h-24 bg-white/20 rounded-full blur-[1px]"></div>
+                    </div>
+                </div>
+
+                 <!-- Pod Background 2 -->
+                <div class="absolute bottom-10 right-10 md:-right-24 scale-75 opacity-70 rotate-[15deg] blur-[2px] animate-float-delayed-2">
+                    <div class="relative w-24 h-40 mx-auto filter drop-shadow-xl">
+                        <div class="absolute inset-0 rounded-2xl bg-gradient-to-br from-green-400 to-emerald-600 opacity-90 backdrop-blur-sm border border-white/20"></div>
+                        <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 w-12 h-4 bg-gray-900 rounded-t-lg border-t border-x border-gray-700"></div>
+                        <div class="absolute top-4 left-2 w-2 h-24 bg-white/20 rounded-full blur-[1px]"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- 4. BENEFÍCIOS -->
+    <section class="bg-gray-900 py-12 border-y border-gray-800">
+        <div class="max-w-6xl mx-auto px-4 grid grid-cols-2 md:grid-cols-4 gap-8" id="benefits-grid">
+            <!-- Inserido via JS -->
+        </div>
+    </section>
+
+    <!-- 5. LISTA DE PRODUTOS -->
+    <section id="products-section" class="py-20 max-w-6xl mx-auto px-4">
+        <div class="text-center mb-16">
+            <span class="text-purple-500 font-bold tracking-wider text-sm uppercase">Nossa Coleção</span>
+            <h2 class="text-4xl font-black mt-2 mb-4">Escolha Seu Sabor</h2>
+            <div class="w-24 h-1 bg-gradient-to-r from-purple-500 to-pink-500 mx-auto rounded-full"></div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8" id="products-grid">
+            <!-- Produtos renderizados via JS aqui -->
+        </div>
+    </section>
+
+    <!-- 6. PROVA SOCIAL -->
+    <section class="bg-gradient-to-b from-gray-900 to-black py-20 border-t border-gray-800">
+        <div class="max-w-4xl mx-auto px-4">
+            <h2 class="text-3xl font-bold text-center mb-12">O que a galera está falando 🗣️</h2>
+            <div class="grid md:grid-cols-3 gap-6" id="testimonials-grid">
+                <!-- Depoimentos renderizados via JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. FOOTER -->
+    <footer class="bg-black py-12 border-t border-gray-900 text-center md:text-left">
+        <div class="max-w-6xl mx-auto px-4 grid md:grid-cols-4 gap-8">
+            <div>
+                <div class="flex items-center gap-2 justify-center md:justify-start mb-4">
+                    <!-- Logo removida do footer -->
+                    <span class="text-xl font-bold text-white">JE PODS</span>
+                </div>
+                <p class="text-gray-500 text-sm">A loja número 1 em pods e acessórios com design premium.</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Links Úteis</h4>
+                <ul class="space-y-2 text-sm text-gray-500">
+                    <li class="hover:text-white cursor-pointer">Rastrear Pedido</li>
+                    <li class="hover:text-white cursor-pointer">Política de Troca</li>
+                    <li class="hover:text-white cursor-pointer">Contato</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Pagamento</h4>
+                <div class="flex gap-2 justify-center md:justify-start opacity-60">
+                    <div class="w-8 h-5 bg-white rounded"></div>
+                    <div class="w-8 h-5 bg-white rounded"></div>
+                    <div class="w-8 h-5 bg-white rounded"></div>
+                    <div class="w-8 h-5 bg-white rounded"></div>
+                </div>
+                <p class="text-xs text-gray-600 mt-2">Ambiente 100% Seguro</p>
+            </div>
+            <div>
+                <h4 class="font-bold mb-4">Novidades</h4>
+                <div class="flex">
+                    <input type="email" placeholder="Seu e-mail" class="bg-gray-800 text-white px-4 py-2 rounded-l-lg outline-none w-full text-sm border border-gray-700 focus:border-purple-500" />
+                    <button class="bg-purple-600 px-4 py-2 rounded-r-lg font-bold hover:bg-purple-700">→</button>
+                </div>
+            </div>
+        </div>
+        <div class="mt-12 pt-8 border-t border-gray-900 flex flex-col items-center gap-4 text-center text-gray-600 text-xs">
+            <p>© 2024 JE PODS. Todos os direitos reservados.</p>
+            <!-- Botão de Download Adicionado -->
+            <button onclick="downloadSource()" class="flex items-center gap-2 px-4 py-2 bg-gray-800 hover:bg-gray-700 rounded-lg text-gray-300 transition-colors cursor-pointer">
+                <i data-lucide="download" class="w-4 h-4"></i>
+                Baixar Site (HTML)
+            </button>
+        </div>
+    </footer>
+
+    <!-- CARRINHO SLIDE-OVER -->
+    <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 z-50 bg-black/50 backdrop-blur-sm hidden transition-opacity duration-300"></div>
+    
+    <div id="cart-drawer" class="fixed right-0 top-0 h-full w-full max-w-md bg-gray-900 shadow-2xl border-l border-gray-800 flex flex-col z-50 transform translate-x-full transition-transform duration-300 ease-in-out">
+        <div class="p-6 border-b border-gray-800 flex justify-between items-center bg-gray-900">
+            <h2 class="text-xl font-bold flex items-center gap-2">
+                <i data-lucide="shopping-bag" class="text-purple-500 w-6 h-6"></i> Carrinho
+            </h2>
+            <button onclick="toggleCart(false)" class="p-2 hover:bg-gray-800 rounded-full">
+                <i data-lucide="x" class="text-gray-400 w-6 h-6"></i>
+            </button>
+        </div>
+
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-6">
+            <!-- Itens do carrinho via JS -->
+        </div>
+
+        <div id="cart-footer" class="p-6 bg-gray-900 border-t border-gray-800 space-y-4 hidden">
+            <div class="flex justify-between text-gray-400">
+                <span>Subtotal</span>
+                <span id="cart-subtotal">R$ 0,00</span>
+            </div>
+            <div class="flex justify-between text-green-400 font-bold">
+                <span>Frete</span>
+                <span>GRÁTIS</span>
+            </div>
+            <div class="flex justify-between text-xl font-black text-white">
+                <span>Total</span>
+                <span id="cart-total">R$ 0,00</span>
+            </div>
+            <button class="w-full bg-green-500 hover:bg-green-600 text-black font-bold py-4 rounded-xl text-lg uppercase tracking-wide transition-all active:scale-95 shadow-[0_0_20px_rgba(34,197,94,0.3)] animate-pulse-slow">
+                Finalizar Compra
+            </button>
+            <p class="text-center text-xs text-gray-500 flex items-center justify-center gap-2">
+                <i data-lucide="shield" class="w-3 h-3"></i> Compra 100% Segura e Criptografada
+            </p>
+        </div>
+    </div>
+
+    <!-- TOAST NOTIFICATION -->
+    <div id="toast" class="fixed top-24 right-4 bg-gray-800 text-white px-6 py-3 rounded-lg shadow-2xl border-l-4 border-green-500 flex items-center gap-3 z-50 transition-all duration-300 transform translate-x-full opacity-0">
+        <i data-lucide="check-circle" class="text-green-500 w-5 h-5"></i>
+        <div>
+            <h4 class="font-bold text-sm">Sucesso!</h4>
+            <p id="toast-message" class="text-xs text-gray-300">Item adicionado</p>
+        </div>
+    </div>
+
+    <!-- WHATSAPP BUTTON -->
+    <button class="fixed bottom-6 right-6 bg-green-500 hover:bg-green-600 p-4 rounded-full shadow-lg shadow-green-900/50 z-40 transition-transform hover:scale-110 flex items-center justify-center animate-bounce-slow">
+        <i data-lucide="message-circle" class="text-white w-8 h-8 fill-white"></i>
+    </button>
+
+    <!-- SCRIPTS -->
+    <script>
+        // --- DADOS ---
+        const PRODUCTS = [
+            { id: 1, name: "Pod Ignite X - Uva Gelada", price: 89.90, oldPrice: 119.90, rating: 5.0, reviews: 128, color: "from-purple-500 via-indigo-500 to-purple-800", flavor: "Grape Ice", tag: "Mais Vendido" },
+            { id: 2, name: "Pod Turbo - Menta Fresca", price: 79.90, oldPrice: 99.90, rating: 4.8, reviews: 84, color: "from-emerald-400 via-green-500 to-emerald-800", flavor: "Cool Mint", tag: "Novo" },
+            { id: 3, name: "Pod Blast - Melancia", price: 89.90, oldPrice: 119.90, rating: 4.9, reviews: 210, color: "from-red-400 via-pink-500 to-rose-600", flavor: "Lush Ice", tag: "Oferta" },
+            { id: 4, name: "Pod Neon - Blue Razz", price: 94.90, oldPrice: 129.90, rating: 5.0, reviews: 56, color: "from-blue-400 via-cyan-500 to-blue-700", flavor: "Blueberry", tag: null },
+            { id: 5, name: "Pod Solar - Manga Tropical", price: 85.90, oldPrice: 109.90, rating: 4.7, reviews: 92, color: "from-yellow-400 via-orange-500 to-red-500", flavor: "Mango", tag: "Verão" },
+            { id: 6, name: "Pod Cream - Baunilha", price: 99.90, oldPrice: 139.90, rating: 4.9, reviews: 45, color: "from-amber-200 via-orange-200 to-yellow-600", flavor: "Vanilla", tag: "Premium" }
+        ];
+
+        const TESTIMONIALS = [
+            { id: 1, name: "Lucas M.", text: "Entrega super rápida! Chegou em 2 dias e o sabor é incrível.", rating: 5 },
+            { id: 2, name: "Fernanda S.", text: "O design do site é lindo e comprar foi muito fácil. Recomendo!", rating: 5 },
+            { id: 3, name: "Pedro H.", text: "Melhor preço que encontrei. O Pod de Uva é sensacional.", rating: 4 },
+        ];
+
+        let cart = [];
+
+        // --- FUNÇÕES DE UTILS ---
+        
+        // Função para criar o HTML visual do Pod
+        function getPodHtml(color, extraClass = "") {
+            return `
+            <div class="relative w-24 h-40 mx-auto ${extraClass} filter drop-shadow-xl transition-transform duration-500 hover:scale-110">
+                <div class="absolute inset-0 rounded-2xl bg-gradient-to-br ${color} opacity-90 backdrop-blur-sm border border-white/20"></div>
+                <div class="absolute -top-3 left-1/2 transform -translate-x-1/2 w-12 h-4 bg-gray-900 rounded-t-lg border-t border-x border-gray-700"></div>
+                <div class="absolute top-4 left-2 w-2 h-24 bg-white/20 rounded-full blur-[1px]"></div>
+                <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 w-8 h-8 bg-white/90 rounded-full blur-[8px] animate-pulse"></div>
+                <div class="absolute bottom-6 left-1/2 transform -translate-x-1/2 w-2 h-2 bg-white rounded-full"></div>
+            </div>`;
+        }
+
+        // --- RENDERIZAÇÃO ---
+
+        function renderBenefits() {
+            const container = document.getElementById('benefits-grid');
+            const items = [
+                { icon: "truck", title: "Frete Turbo", desc: "Entrega em até 24h" },
+                { icon: "shield", title: "Compra Segura", desc: "Dados criptografados" },
+                { icon: "star", title: "Top Quality", desc: "Sabor Premium" },
+                { icon: "zap", title: "Bateria Longa", desc: "Dura 3x mais" },
+            ];
+            
+            container.innerHTML = items.map(item => `
+                <div class="flex flex-col items-center text-center gap-2 group">
+                    <div class="p-4 bg-gray-800 rounded-2xl group-hover:bg-purple-900/30 group-hover:scale-110 transition-all duration-300">
+                        <i data-lucide="${item.icon}" class="text-purple-400 w-7 h-7"></i>
+                    </div>
+                    <h3 class="font-bold">${item.title}</h3>
+                    <p class="text-xs text-gray-500 uppercase font-semibold tracking-wide">${item.desc}</p>
+                </div>
+            `).join('');
+        }
+
+        function renderProducts() {
+            const container = document.getElementById('products-grid');
+            container.innerHTML = PRODUCTS.map(product => {
+                const discount = Math.round(((product.oldPrice - product.price) / product.oldPrice) * 100);
+                const stars = Array(5).fill(0).map((_, i) => 
+                    `<i data-lucide="star" class="w-3.5 h-3.5 ${i < Math.floor(product.rating) ? "text-yellow-400 fill-yellow-400" : "text-gray-600"}"></i>`
+                ).join('');
+
+                return `
+                <div class="group relative bg-gray-900 rounded-3xl border border-gray-800 hover:border-purple-500/50 transition-all duration-500 hover:shadow-2xl hover:shadow-purple-900/20 overflow-hidden flex flex-col">
+                    ${product.tag ? `<div class="absolute top-4 left-4 z-20 bg-pink-600 text-white text-xs font-bold px-3 py-1 rounded-full shadow-lg">${product.tag}</div>` : ''}
+                    <div class="absolute top-4 right-4 z-20 bg-green-500 text-black text-xs font-bold px-2 py-1 rounded-md">-${discount}%</div>
+                    
+                    <div class="relative pt-12 pb-8 bg-gradient-to-b from-gray-800/50 to-transparent flex justify-center group-hover:bg-gray-800/80 transition-colors">
+                        ${getPodHtml(product.color, "group-hover:rotate-6")}
+                    </div>
+
+                    <div class="p-6 flex flex-col flex-grow">
+                        <div class="mb-2">
+                            <h3 class="text-xl font-bold group-hover:text-purple-400 transition-colors">${product.name}</h3>
+                            <p class="text-gray-500 text-sm">${product.flavor}</p>
+                        </div>
+                        <div class="flex items-center gap-1 mb-4">
+                            ${stars}
+                            <span class="text-xs text-gray-500 ml-2">(${product.reviews})</span>
+                        </div>
+                        <div class="mt-auto pt-4 border-t border-gray-800">
+                            <div class="flex justify-between items-center">
+                                <div>
+                                    <span class="text-xs text-gray-500 line-through block">R$ ${product.oldPrice.toFixed(2)}</span>
+                                    <span class="text-2xl font-black text-white">R$ ${product.price.toFixed(2)}</span>
+                                </div>
+                                <button onclick="addToCart(${product.id})" class="bg-white text-black p-3 rounded-xl hover:bg-purple-500 hover:text-white transition-colors duration-300 shadow-lg active:scale-95 cursor-pointer">
+                                    <i data-lucide="plus" class="w-6 h-6"></i>
+                                </button>
+                            </div>
+                            <p class="text-xs text-green-400 font-medium mt-2 flex items-center gap-1">
+                                <span class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></span>
+                                12 pessoas comprando agora
+                            </p>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        function renderTestimonials() {
+            const container = document.getElementById('testimonials-grid');
+            container.innerHTML = TESTIMONIALS.map(t => {
+                const stars = Array(5).fill(0).map((_, i) => 
+                    `<i data-lucide="star" class="w-4 h-4 ${i < t.rating ? "text-yellow-400 fill-yellow-400" : "text-gray-600"}"></i>`
+                ).join('');
+
+                return `
+                <div class="bg-gray-800/50 p-6 rounded-2xl border border-gray-700 hover:border-gray-500 transition-colors">
+                    <div class="flex gap-1 mb-4">${stars}</div>
+                    <p class="text-gray-300 mb-4 text-sm leading-relaxed">"${t.text}"</p>
+                    <div class="flex items-center gap-3">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-purple-500 to-blue-500 flex items-center justify-center font-bold text-xs">
+                            ${t.name.charAt(0)}
+                        </div>
+                        <div>
+                            <p class="font-bold text-sm">${t.name}</p>
+                            <p class="text-xs text-green-400 flex items-center gap-1">
+                                <i data-lucide="check-circle" class="w-3 h-3"></i> Compra Verificada
+                            </p>
+                        </div>
+                    </div>
+                </div>`;
+            }).join('');
+        }
+
+        // --- LÓGICA DO CARRINHO ---
+
+        function updateCartUI() {
+            const cartItems = document.getElementById('cart-items');
+            const cartBadge = document.getElementById('cart-count-badge');
+            const cartFooter = document.getElementById('cart-footer');
+            const subtotalEl = document.getElementById('cart-subtotal');
+            const totalEl = document.getElementById('cart-total');
+
+            // Badge Count
+            const totalQty = cart.reduce((acc, item) => acc + item.qty, 0);
+            if (totalQty > 0) {
+                cartBadge.textContent = totalQty;
+                cartBadge.classList.remove('hidden');
+            } else {
+                cartBadge.classList.add('hidden');
+            }
+
+            // Items List
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="text-center py-20 opacity-50">
+                        <i data-lucide="shopping-bag" class="w-16 h-16 mx-auto mb-4 text-gray-600"></i>
+                        <p>Seu carrinho está vazio.</p>
+                        <button onclick="toggleCart(false)" class="mt-4 text-purple-400 underline cursor-pointer">Voltar a comprar</button>
+                    </div>`;
+                cartFooter.classList.add('hidden');
+            } else {
+                cartItems.innerHTML = cart.map(item => `
+                    <div class="flex gap-4 items-center bg-gray-800/30 p-4 rounded-xl border border-gray-700">
+                        <div class="w-16 h-16 flex-shrink-0 relative overflow-hidden">
+                             <div class="scale-50 origin-top-left absolute -top-4 -left-4">
+                                ${getPodHtml(item.color)}
+                             </div>
+                        </div>
+                        <div class="flex-1">
+                            <h4 class="font-bold text-sm">${item.name}</h4>
+                            <p class="text-purple-400 text-sm font-bold">R$ ${item.price.toFixed(2)}</p>
+                        </div>
+                        <div class="flex items-center gap-3 bg-gray-900 rounded-lg p-1 border border-gray-700">
+                            <button onclick="updateQty(${item.id}, -1)" class="p-1 hover:text-white text-gray-500 cursor-pointer">
+                                <i data-lucide="minus" class="w-3 h-3"></i>
+                            </button>
+                            <span class="text-sm font-bold w-4 text-center">${item.qty}</span>
+                            <button onclick="updateQty(${item.id}, 1)" class="p-1 hover:text-white text-gray-500 cursor-pointer">
+                                <i data-lucide="plus" class="w-3 h-3"></i>
+                            </button>
+                        </div>
+                    </div>
+                `).join('');
+                cartFooter.classList.remove('hidden');
+            }
+
+            // Totals
+            const total = cart.reduce((acc, item) => acc + (item.price * item.qty), 0);
+            subtotalEl.textContent = `R$ ${total.toFixed(2)}`;
+            totalEl.textContent = `R$ ${total.toFixed(2)}`;
+
+            lucide.createIcons(); // Refresh icons in new HTML
+        }
+
+        function addToCart(productId) {
+            const product = PRODUCTS.find(p => p.id === productId);
+            const existing = cart.find(item => item.id === productId);
+            
+            if (existing) {
+                existing.qty++;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            
+            updateCartUI();
+            toggleCart(true);
+            showToast(`Adicionado: ${product.name}`);
+        }
+
+        function updateQty(id, delta) {
+            const itemIndex = cart.findIndex(item => item.id === id);
+            if (itemIndex > -1) {
+                const item = cart[itemIndex];
+                const newQty = item.qty + delta;
+                if (newQty < 1) {
+                    cart.splice(itemIndex, 1);
+                } else {
+                    item.qty = newQty;
+                }
+                updateCartUI();
+            }
+        }
+
+        function toggleCart(isOpen) {
+            const drawer = document.getElementById('cart-drawer');
+            const overlay = document.getElementById('cart-overlay');
+            
+            if (isOpen) {
+                overlay.classList.remove('hidden');
+                drawer.classList.remove('translate-x-full');
+            } else {
+                overlay.classList.add('hidden');
+                drawer.classList.add('translate-x-full');
+            }
+        }
+
+        // --- TOAST ---
+        
+        let toastTimeout;
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            
+            toastMsg.textContent = message;
+            toast.classList.remove('translate-x-full', 'opacity-0');
+            
+            clearTimeout(toastTimeout);
+            toastTimeout = setTimeout(() => {
+                toast.classList.add('translate-x-full', 'opacity-0');
+            }, 3000);
+        }
+
+        // --- TIMER ---
+
+        function startTimer() {
+            let minutes = 14;
+            let seconds = 59;
+            const el = document.getElementById('timer');
+
+            setInterval(() => {
+                if (seconds === 0) {
+                    if (minutes === 0) {
+                        minutes = 15;
+                        seconds = 0;
+                    } else {
+                        minutes--;
+                        seconds = 59;
+                    }
+                } else {
+                    seconds--;
+                }
+                el.textContent = `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}`;
+            }, 1000);
+        }
+
+        // --- DOWNLOAD ---
+        function downloadSource() {
+            // Remove o botão de download do clone antes de baixar
+            const htmlContent = document.documentElement.outerHTML;
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'loja-pods.html';
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        // --- INIT ---
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            renderBenefits();
+            renderProducts();
+            renderTestimonials();
+            updateCartUI();
+            startTimer();
+            lucide.createIcons();
+        });
+
+    </script>
+</body>
+</html>
+
+        // --- INIT ---
+        
+        document.addEventListener('DOMContentLoaded', () => {
+            renderBenefits();
+            renderProducts();
+            renderTestimonials();
+            updateCartUI();
+            startTimer();
+            lucide.createIcons();
+        });
+
+    </script>
+</body>
+</html>
